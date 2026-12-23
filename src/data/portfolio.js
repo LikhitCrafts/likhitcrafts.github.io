@@ -13,7 +13,7 @@ export const portfolio = {
     "summary": "Aspiring Software Engineer with hands-on experience in AI/ML, backend development, and full-stack applications. Experienced in building intelligent solutions using RAG, machine learning, and REST APIs, alongside web applications using React, Java Spring Boot, and relational databases. Passionate about developing practical, reliable, and scalable software solutions."
   },
   "sections": {
-    "about": true,
+    "about": false,
     "experience": true,
     "projects": true,
     "skills": true,
