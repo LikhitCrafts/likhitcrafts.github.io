@@ -1,0 +1,284 @@
+
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/* ========================================
+   DESIGN SYSTEM
+======================================== */
+
+:root {
+  --background: #F8F9FB;
+  --surface: #FFFFFF;
+
+  --primary: #0F172A;
+  --secondary: #334155;
+  --muted: #64748B;
+
+  --accent: #1D4ED8;
+  --accent-hover: #1E40AF;
+  --accent-light: #EFF6FF;
+
+  --border: #E2E8F0;
+
+  --font-family: "Inter Variable", Arial, sans-serif;
+
+  --container-width: 1180px;
+  --section-spacing: 88px;
+  --border-radius: 14px;
+
+  --shadow-sm:
+    0 2px 8px rgba(15, 23, 42, 0.025);
+
+  --shadow-hover:
+    0 8px 24px rgba(15, 23, 42, 0.055);
+}
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--background);
+    color: var(--primary);
+    font-family: var(--font-family);
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--primary);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    color: var(--secondary);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: #DBEAFE;
+    color: var(--primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+/* ========================================
+   REUSABLE COMPONENTS
+======================================== */
+
+@layer components {
+
+  /* Page container */
+
+  .container-custom {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: 28px;
+  }
+
+  /* Section layout */
+
+  .section {
+    padding-block: var(--section-spacing);
+  }
+
+  .section-alternate {
+    background-color: var(--surface);
+  }
+
+  /* Professional cards */
+
+  .professional-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .professional-card:hover {
+    border-color: #CBD5E1;
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Buttons */
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 44px;
+    padding: 11px 20px;
+
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.5;
+
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: 1px solid var(--primary);
+  }
+
+  .btn-primary:hover {
+    background: #263449;
+    border-color: #263449;
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+  }
+
+  /* Technology tags */
+
+  .tech-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+}
+
+/* ========================================
+   PHOTO VIEWER
+======================================== */
+
+dialog::backdrop {
+  background: rgba(2, 6, 23, 0.95);
+}
+
+dialog img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1024px) {
+  :root {
+    --section-spacing: 72px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-spacing: 56px;
+    --border-radius: 12px;
+  }
+
+  .container-custom {
+    padding-inline: 20px;
+  }
+
+  .professional-card {
+    padding: 22px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container-custom {
+    padding-inline: 16px;
+  }
+
+  .professional-card {
+    padding: 18px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
